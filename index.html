@@ -1,0 +1,738 @@
+<!-- ... existing code ... -->
+            <!-- Panel Pengaturan Musik & SFX -->
+            <div
+              id="audioPanel"
+              class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white border border-purple-200 shadow-xl p-4 sm:p-5 text-left z-50 space-y-4 max-h-[82vh] overflow-y-auto"
+              role="dialog"
+              aria-label="Pengaturan Musik dan Efek Suara"
+            >
+              <div class="flex items-center justify-between border-b border-purple-100 pb-2.5">
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-purple-700">
+                    Studio Audio Lab
+                  </p>
+                  <p className="text-sm font-extrabold text-purple-950">
+                    Musik Latar & Efek Suara (SFX)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="closeAudioPanelBtn"
+                  class="p-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-900 cursor-pointer"
+                  aria-label="Tutup panel musik"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Pilihan Trek Sesuai Materi -->
+              <div class="space-y-1.5">
+                <label class="block text-xs font-extrabold text-purple-900">
+                  Pilih Trek Sesuai Materi
+                </label>
+                <div class="grid grid-cols-1 gap-1.5" id="trackButtonsList">
+                  <button
+                    type="button"
+                    data-track="dna"
+                    class="track-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>🧬 Lab Eksplorasi DNA</span>
+                    <span class="text-[10px] opacity-80">Beranda & Lab</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-track="mendel"
+                    class="track-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>🌱 Misi Mendel (Kacang Ercis)</span>
+                    <span class="text-[10px] opacity-80">Peta & Materi</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-track="kuis"
+                    class="track-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>⚡ Tantangan Kuis</span>
+                    <span class="text-[10px] opacity-80">Kuis & Pencapaian</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pilihan Nuansa / Mood Musik -->
+              <div class="space-y-1.5">
+                <label class="block text-xs font-extrabold text-purple-900">
+                  Nuansa / Mood Musik
+                </label>
+                <div class="grid grid-cols-1 gap-1.5" id="moodButtonsList">
+                  <button
+                    type="button"
+                    data-mood="ceria"
+                    class="mood-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>☀️ Ceria & Penuh Semangat</span>
+                    <span class="text-[10px] opacity-80">Cerah & Ringan</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-mood="tenang"
+                    class="mood-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>🍃 Tenang & Fokus Lab</span>
+                    <span class="text-[10px] opacity-80">Ambient Lembut</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-mood="epik"
+                    class="mood-btn w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center justify-between cursor-pointer"
+                  >
+                    <span>🚀 Petualangan Epik</span>
+                    <span class="text-[10px] opacity-80">Dinamis & Berenergi</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kontrol Volume Musik -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-bold text-purple-950">
+                  <label for="musicVolumeRange">Volume Musik</label>
+                  <span id="musicVolumeValue">35%</span>
+                </div>
+                <input
+                  id="musicVolumeRange"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="35"
+                  class="w-full accent-purple-600 cursor-pointer"
+                />
+              </div>
+
+              <!-- Toggle Efek Suara (SFX) -->
+              <div class="flex items-center justify-between pt-1 border-t border-purple-100">
+                <div>
+                  <p class="text-xs font-extrabold text-purple-950">Efek Suara (SFX)</p>
+                  <p class="text-[11px] text-slate-600">Suara klik, Punnett, bunga mekar & kuis</p>
+                </div>
+                <button
+                  type="button"
+                  id="sfxToggleBtn"
+                  class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition cursor-pointer"
+                >
+                  SFX Aktif
+                </button>
+              </div>
+
+              <!-- Uji Coba Cepat Efek Suara (SFX) -->
+              <div class="space-y-1.5 pt-2 border-t border-purple-100">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-purple-800">
+                  Uji Coba Efek Suara (SFX)
+                </p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    data-test-sfx="punnett"
+                    class="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 border border-purple-200 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    🧪 Sel Punnett
+                  </button>
+                  <button
+                    type="button"
+                    data-test-sfx="bloom"
+                    class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    🌸 Bunga Mekar
+                  </button>
+                  <button
+                    type="button"
+                    data-test-sfx="correct"
+                    class="px-2.5 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-950 border border-teal-200 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    ✅ Jawaban Benar
+                  </button>
+                  <button
+                    type="button"
+                    data-test-sfx="badge"
+                    class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-bold transition cursor-pointer"
+                  >
+                    🏅 Lencana & Misi
+                  </button>
+                </div>
+              </div>
+            </div>
+<!-- ... existing code ... -->
+      // ----------------------------------------------------------------------
+      // MESIN MUSIK LATAR & EFEK SUARA (WEB AUDIO API - MULTI-INSTRUMEN & MOOD)
+      // ----------------------------------------------------------------------
+      const audioEngine = {
+        ctx: null,
+        masterGain: null,
+        musicGain: null,
+        sfxGain: null,
+        isPlaying: false,
+        currentTrack: "dna", // 'dna' | 'mendel' | 'kuis'
+        currentMood: "ceria", // 'ceria' | 'tenang' | 'epik'
+        volume: 0.35,
+        sfxEnabled: true,
+        stepIndex: 0,
+        timerId: null,
+
+        // Definisi nuansa / mood: tempo (BPM), karakter filter, kedalaman pad & arp
+        moodProfiles: {
+          ceria: {
+            label: "Ceria & Penuh Semangat",
+            bpmFactor: 1.04,
+            filterFreq: 2400,
+            padGain: 0.14,
+            leadGain: 0.24,
+            bassGain: 0.19,
+            arpGain: 0.11,
+            leadWave: "triangle",
+            arpWave: "sine",
+            arpEveryStep: 2,
+          },
+          tenang: {
+            label: "Tenang & Fokus Lab",
+            bpmFactor: 0.82,
+            filterFreq: 1350,
+            padGain: 0.21,
+            leadGain: 0.15,
+            bassGain: 0.14,
+            arpGain: 0.08,
+            leadWave: "sine",
+            arpWave: "sine",
+            arpEveryStep: 4,
+          },
+          epik: {
+            label: "Petualangan Epik",
+            bpmFactor: 1.16,
+            filterFreq: 3100,
+            padGain: 0.16,
+            leadGain: 0.26,
+            bassGain: 0.24,
+            arpGain: 0.15,
+            leadWave: "sawtooth",
+            arpWave: "triangle",
+            arpEveryStep: 2,
+          },
+        },
+
+        // Progresi kord, melodi marimba/lead, bassline, dan pola arpeggio per trek (frekuensi Hz)
+        tracks: {
+          dna: {
+            name: "Lab Eksplorasi DNA",
+            baseBpm: 108,
+            chords: [
+              [261.63, 329.63, 392.0, 493.88], // Cmaj7
+              [220.0, 261.63, 329.63, 392.0], // Am7
+              [174.61, 220.0, 261.63, 349.23], // Fmaj7
+              [196.0, 246.94, 293.66, 392.0], // G6
+            ],
+            melody: [
+              523.25, 0, 659.25, 783.99, 659.25, 587.33, 523.25, 0,
+              440.0, 0, 523.25, 659.25, 587.33, 523.25, 440.0, 392.0,
+              349.23, 0, 440.0, 523.25, 659.25, 587.33, 523.25, 440.0,
+              392.0, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 392.0,
+            ],
+            bass: [
+              130.81, 0, 130.81, 196.0,
+              110.0, 0, 110.0, 164.81,
+              87.31, 0, 87.31, 130.81,
+              98.0, 0, 98.0, 146.83,
+            ],
+          },
+          mendel: {
+            name: "Misi Mendel (Kacang Ercis)",
+            baseBpm: 98,
+            chords: [
+              [293.66, 369.99, 440.0, 587.33], // Dmaj7
+              [220.0, 277.18, 329.63, 440.0], // A
+              [246.94, 293.66, 369.99, 493.88], // Bm7
+              [196.0, 246.94, 293.66, 392.0], // G
+            ],
+            melody: [
+              587.33, 739.99, 880.0, 739.99, 659.25, 0, 587.33, 440.0,
+              554.37, 659.25, 880.0, 739.99, 659.25, 554.37, 440.0, 0,
+              493.88, 587.33, 739.99, 880.0, 739.99, 587.33, 493.88, 369.99,
+              392.0, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 392.0,
+            ],
+            bass: [
+              146.83, 0, 146.83, 220.0,
+              110.0, 0, 110.0, 164.81,
+              123.47, 0, 123.47, 185.0,
+              98.0, 0, 98.0, 146.83,
+            ],
+          },
+          kuis: {
+            name: "Tantangan Kuis",
+            baseBpm: 120,
+            chords: [
+              [261.63, 329.63, 392.0, 523.25], // C
+              [196.0, 246.94, 293.66, 392.0], // G
+              [220.0, 261.63, 329.63, 440.0], // Am
+              [174.61, 220.0, 261.63, 349.23], // F
+            ],
+            melody: [
+              523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 783.99, 0,
+              493.88, 587.33, 783.99, 987.77, 783.99, 587.33, 659.25, 587.33,
+              523.25, 659.25, 880.0, 783.99, 659.25, 523.25, 587.33, 659.25,
+              523.25, 0, 392.0, 523.25, 659.25, 783.99, 659.25, 523.25,
+            ],
+            bass: [
+              130.81, 196.0, 130.81, 196.0,
+              98.0, 146.83, 98.0, 146.83,
+              110.0, 164.81, 110.0, 164.81,
+              87.31, 130.81, 87.31, 130.81,
+            ],
+          },
+        },
+
+        ensureContext() {
+          if (this.ctx) {
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            return true;
+          }
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 1.0;
+
+          this.musicGain = this.ctx.createGain();
+          this.musicGain.gain.value = this.volume;
+
+          this.sfxGain = this.ctx.createGain();
+          this.sfxGain.gain.value = 0.34;
+
+          this.musicGain.connect(this.masterGain);
+          this.sfxGain.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+          return true;
+        },
+
+        // Layer 1: Warm Pad Chord setiap 8 langkah (setengah bar/1 bar per kord)
+        playPadChord(chordFreqs, durationSec, gainPeak) {
+          if (!this.ctx || !this.musicGain) return;
+          const now = this.ctx.currentTime;
+          const profile = this.moodProfiles[this.currentMood] || this.moodProfiles.ceria;
+
+          const padFilter = this.ctx.createBiquadFilter();
+          padFilter.type = "lowpass";
+          padFilter.frequency.setValueAtTime(profile.filterFreq, now);
+          padFilter.connect(this.musicGain);
+
+          chordFreqs.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const env = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now);
+
+            const perVoice = gainPeak / chordFreqs.length;
+            env.gain.setValueAtTime(0.0001, now);
+            env.gain.linearRampToValueAtTime(perVoice, now + Math.min(0.28, durationSec * 0.25));
+            env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+            osc.connect(env);
+            env.connect(padFilter);
+
+            osc.start(now);
+            osc.stop(now + durationSec + 0.04);
+          });
+        },
+
+        // Layer 2: Pluck / Marimba Lead Melody
+        playLeadNote(freq, stepSec) {
+          if (!freq || !this.ctx || !this.musicGain) return;
+          const now = this.ctx.currentTime;
+          const profile = this.moodProfiles[this.currentMood] || this.moodProfiles.ceria;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(
+            this.currentMood === "epik" ? 2600 : 3400,
+            now
+          );
+          filter.connect(this.musicGain);
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = profile.leadWave;
+          osc.frequency.setValueAtTime(freq, now);
+
+          const dur = Math.max(0.14, stepSec * 0.85);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(profile.leadGain, now + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(gain);
+          gain.connect(filter);
+
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        },
+
+        // Layer 3: Soft Bassline
+        playBassNote(freq, stepSec) {
+          if (!freq || !this.ctx || !this.musicGain) return;
+          const now = this.ctx.currentTime;
+          const profile = this.moodProfiles[this.currentMood] || this.moodProfiles.ceria;
+
+          const bassFilter = this.ctx.createBiquadFilter();
+          bassFilter.type = "lowpass";
+          bassFilter.frequency.setValueAtTime(520, now);
+          bassFilter.connect(this.musicGain);
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = this.currentMood === "epik" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now);
+
+          const dur = Math.max(0.18, stepSec * 0.92);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(profile.bassGain, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(gain);
+          gain.connect(bassFilter);
+
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        },
+
+        // Layer 4: Gentle Arpeggio / Pulse
+        playArpNote(chordFreqs, stepSec) {
+          if (!this.ctx || !this.musicGain || !chordFreqs || chordFreqs.length === 0) return;
+          const now = this.ctx.currentTime;
+          const profile = this.moodProfiles[this.currentMood] || this.moodProfiles.ceria;
+
+          const noteFreq = chordFreqs[this.stepIndex % chordFreqs.length] * 2;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = profile.arpWave;
+          osc.frequency.setValueAtTime(noteFreq, now);
+
+          const dur = Math.max(0.1, stepSec * 0.55);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(profile.arpGain, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(gain);
+          gain.connect(this.musicGain);
+
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        },
+
+        step() {
+          if (!this.isPlaying) return;
+          const track = this.tracks[this.currentTrack] || this.tracks.dna;
+          const profile = this.moodProfiles[this.currentMood] || this.moodProfiles.ceria;
+          const effectiveBpm = track.baseBpm * profile.bpmFactor;
+          const stepMs = (60 / effectiveBpm / 2) * 1000; // eighth-note step
+          const stepSec = stepMs / 1000;
+
+          const chordIdx = Math.floor(this.stepIndex / 8) % track.chords.length;
+          const currentChord = track.chords[chordIdx];
+
+          // Main pad chord at the start of every 8-step phrase
+          if (this.stepIndex % 8 === 0) {
+            this.playPadChord(currentChord, stepSec * 8, profile.padGain);
+          }
+
+          // Melodi utama & bassline
+          const melFreq = track.melody[this.stepIndex % track.melody.length];
+          const bassFreq = track.bass[this.stepIndex % track.bass.length];
+          this.playLeadNote(melFreq, stepSec);
+          this.playBassNote(bassFreq, stepSec);
+
+          // Gentle pulse / arpeggio layer
+          if (this.stepIndex % profile.arpEveryStep === 0) {
+            this.playArpNote(currentChord, stepSec);
+          }
+
+          this.stepIndex += 1;
+          this.timerId = setTimeout(() => this.step(), stepMs);
+        },
+
+        startMusic() {
+          if (!this.ensureContext()) return;
+          if (this.isPlaying) return;
+          this.isPlaying = true;
+          this.stepIndex = 0;
+          this.step();
+          syncAudioUI();
+        },
+
+        stopMusic() {
+          this.isPlaying = false;
+          if (this.timerId) {
+            clearTimeout(this.timerId);
+            this.timerId = null;
+          }
+          syncAudioUI();
+        },
+
+        toggleMusic() {
+          if (this.isPlaying) {
+            this.stopMusic();
+          } else {
+            this.startMusic();
+          }
+        },
+
+        setTrack(trackKey, autoPlayIfActive = true) {
+          if (!this.tracks[trackKey]) return;
+          const changed = this.currentTrack !== trackKey;
+          this.currentTrack = trackKey;
+          if (changed) {
+            this.stepIndex = 0;
+          }
+          state.audioTrack = trackKey;
+          persistState();
+          if (autoPlayIfActive && this.isPlaying && changed) {
+            if (this.timerId) clearTimeout(this.timerId);
+            this.step();
+          }
+          syncAudioUI();
+        },
+
+        setMood(moodKey) {
+          if (!this.moodProfiles[moodKey]) return;
+          const changed = this.currentMood !== moodKey;
+          this.currentMood = moodKey;
+          state.audioMood = moodKey;
+          persistState();
+          if (this.isPlaying && changed) {
+            if (this.timerId) clearTimeout(this.timerId);
+            this.step();
+          }
+          syncAudioUI();
+        },
+
+        setVolume(valPercent) {
+          const clamped = Math.max(0, Math.min(100, Number(valPercent) || 0));
+          this.volume = clamped / 100;
+          state.audioVolume = clamped;
+          if (this.musicGain && this.ctx) {
+            this.musicGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.03);
+          }
+          persistState();
+          syncAudioUI();
+        },
+
+        toggleSfx() {
+          this.sfxEnabled = !this.sfxEnabled;
+          state.sfxEnabled = this.sfxEnabled;
+          persistState();
+          syncAudioUI();
+          if (this.sfxEnabled) {
+            this.playSfx("click");
+          }
+        },
+
+        tone(freq, startOffset, dur, type = "sine", peakGain = 0.25) {
+          if (!this.ctx || !this.sfxGain) return;
+          const t0 = this.ctx.currentTime + startOffset;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(peakGain, t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+          osc.connect(g);
+          g.connect(this.sfxGain);
+
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        },
+
+        // Efek suara (SFX) diperluas untuk interaksi lab, kartu, tanaman, kuis & lencana
+        playSfx(kind, forcePreview = false) {
+          if (!forcePreview && !this.sfxEnabled) return;
+          if (!this.ensureContext()) return;
+
+          if (kind === "click") {
+            this.tone(587.33, 0, 0.08, "sine", 0.16);
+          } else if (kind === "flip") {
+            this.tone(440, 0, 0.07, "triangle", 0.16);
+            this.tone(659.25, 0.055, 0.09, "sine", 0.14);
+          } else if (kind === "punnett") {
+            // Chime jernih saat membuka / menyilangkan sel Punnett 2x2
+            this.tone(523.25, 0, 0.09, "triangle", 0.22);
+            this.tone(659.25, 0.06, 0.11, "sine", 0.2);
+          } else if (kind === "bloom") {
+            // Suara mekar lembut untuk tanaman kacang ercis
+            this.tone(523.25, 0, 0.12, "sine", 0.18);
+            this.tone(659.25, 0.07, 0.14, "sine", 0.18);
+            this.tone(783.99, 0.14, 0.2, "triangle", 0.2);
+          } else if (kind === "correct") {
+            this.tone(523.25, 0, 0.11, "triangle", 0.24);
+            this.tone(659.25, 0.08, 0.11, "triangle", 0.24);
+            this.tone(783.99, 0.16, 0.22, "sine", 0.26);
+          } else if (kind === "wrong") {
+            this.tone(329.63, 0, 0.14, "sawtooth", 0.13);
+            this.tone(261.63, 0.11, 0.2, "triangle", 0.16);
+          } else if (kind === "badge" || kind === "mission") {
+            // Fanfare lencana & penyelesaian misi
+            this.tone(523.25, 0, 0.12, "triangle", 0.24);
+            this.tone(659.25, 0.1, 0.12, "triangle", 0.24);
+            this.tone(783.99, 0.2, 0.14, "triangle", 0.26);
+            this.tone(1046.5, 0.31, 0.34, "sine", 0.28);
+          }
+        },
+      };
+
+      function syncAudioUI() {
+        const toggleBtn = document.getElementById("musicToggleBtn");
+        const statusText = document.getElementById("musicStatusText");
+        const volRange = document.getElementById("musicVolumeRange");
+        const volVal = document.getElementById("musicVolumeValue");
+        const sfxBtn = document.getElementById("sfxToggleBtn");
+
+        if (toggleBtn) {
+          toggleBtn.classList.toggle("bg-emerald-100", audioEngine.isPlaying);
+          toggleBtn.classList.toggle("border-emerald-300", audioEngine.isPlaying);
+          toggleBtn.classList.toggle("text-emerald-950", audioEngine.isPlaying);
+          toggleBtn.classList.toggle("bg-purple-50", !audioEngine.isPlaying);
+          toggleBtn.classList.toggle("border-purple-200", !audioEngine.isPlaying);
+          toggleBtn.classList.toggle("text-purple-950", !audioEngine.isPlaying);
+        }
+        if (statusText) {
+          const moodLabel =
+            audioEngine.moodProfiles[audioEngine.currentMood]?.label.split(" ")[0] || "";
+          statusText.textContent = audioEngine.isPlaying
+            ? `Musik On · ${moodLabel}`
+            : "Musik Off";
+        }
+
+        if (volRange) volRange.value = String(state.audioVolume ?? 35);
+        if (volVal) volVal.textContent = `${state.audioVolume ?? 35}%`;
+
+        document.querySelectorAll(".track-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-track") === audioEngine.currentTrack;
+          btn.classList.toggle("bg-purple-600", isSelected);
+          btn.classList.toggle("text-white", isSelected);
+          btn.classList.toggle("border-purple-600", isSelected);
+          btn.classList.toggle("bg-[#FAF9FF]", !isSelected);
+          btn.classList.toggle("text-purple-950", !isSelected);
+          btn.classList.toggle("border-purple-200", !isSelected);
+        });
+
+        document.querySelectorAll(".mood-btn").forEach((btn) => {
+          const isSelected = btn.getAttribute("data-mood") === audioEngine.currentMood;
+          btn.classList.toggle("bg-emerald-600", isSelected);
+          btn.classList.toggle("text-white", isSelected);
+          btn.classList.toggle("border-emerald-600", isSelected);
+          btn.classList.toggle("bg-[#FAF9FF]", !isSelected);
+          btn.classList.toggle("text-purple-950", !isSelected);
+          btn.classList.toggle("border-purple-200", !isSelected);
+        });
+
+        if (sfxBtn) {
+          sfxBtn.textContent = audioEngine.sfxEnabled ? "SFX Aktif" : "SFX Mati";
+          sfxBtn.classList.toggle("bg-emerald-100", audioEngine.sfxEnabled);
+          sfxBtn.classList.toggle("text-emerald-950", audioEngine.sfxEnabled);
+          sfxBtn.classList.toggle("border-emerald-300", audioEngine.sfxEnabled);
+          sfxBtn.classList.toggle("bg-slate-100", !audioEngine.sfxEnabled);
+          sfxBtn.classList.toggle("text-slate-600", !audioEngine.sfxEnabled);
+          sfxBtn.classList.toggle("border-slate-300", !audioEngine.sfxEnabled);
+        }
+      }
+
+      function setupAudioControls() {
+        audioEngine.currentTrack = state.audioTrack || "dna";
+        audioEngine.currentMood = state.audioMood || "ceria";
+        audioEngine.volume = (state.audioVolume ?? 35) / 100;
+        audioEngine.sfxEnabled = state.sfxEnabled !== false;
+
+        const panel = document.getElementById("audioPanel");
+        const panelBtn = document.getElementById("audioPanelBtn");
+        const closeBtn = document.getElementById("closeAudioPanelBtn");
+        const toggleBtn = document.getElementById("musicToggleBtn");
+        const volRange = document.getElementById("musicVolumeRange");
+        const sfxBtn = document.getElementById("sfxToggleBtn");
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            audioEngine.toggleMusic();
+            showToast(
+              audioEngine.isPlaying
+                ? `Memutar "${audioEngine.tracks[audioEngine.currentTrack].name}" (${
+                    audioEngine.moodProfiles[audioEngine.currentMood].label
+                  }).`
+                : "Musik latar dijeda.",
+              "info"
+            );
+          });
+        }
+
+        if (panelBtn && panel) {
+          panelBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            panel.classList.toggle("hidden");
+            audioEngine.playSfx("click");
+          });
+        }
+
+        if (closeBtn && panel) {
+          closeBtn.addEventListener("click", () => {
+            panel.classList.add("hidden");
+            audioEngine.playSfx("click");
+          });
+        }
+
+        document.addEventListener("click", (e) => {
+          if (panel && !panel.classList.contains("hidden")) {
+            const insidePanel = panel.contains(e.target);
+            const insideBtn = panelBtn && panelBtn.contains(e.target);
+            if (!insidePanel && !insideBtn) {
+              panel.classList.add("hidden");
+            }
+          }
+        });
+
+        document.querySelectorAll(".track-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tKey = btn.getAttribute("data-track");
+            audioEngine.setTrack(tKey, true);
+            audioEngine.playSfx("flip");
+            showToast(`Trek dipilih: ${audioEngine.tracks[tKey].name}`, "info");
+          });
+        });
+
+        document.querySelectorAll(".mood-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mKey = btn.getAttribute("data-mood");
+            audioEngine.setMood(mKey);
+            audioEngine.playSfx("bloom");
+            showToast(`Nuansa musik diubah ke "${audioEngine.moodProfiles[mKey].label}".`, "info");
+          });
+        });
+
+        document.querySelectorAll("[data-test-sfx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sfxKind = btn.getAttribute("data-test-sfx");
+            audioEngine.playSfx(sfxKind, true);
+          });
+        });
+
+        if (volRange) {
+          volRange.addEventListener("input", (e) => {
+            audioEngine.setVolume(e.target.value);
+          });
+        }
+
+        if (sfxBtn) {
+          sfxBtn.addEventListener("click", () => {
+            audioEngine.toggleSfx();
+          });
+        }
+
+        syncAudioUI();
+      }
+<!-- ... existing code ... -->
